@@ -19,8 +19,7 @@ npm install
 npx playwright install chromium   # once, for the tests
 npm run create -- my-bookmarklet --description "What it does, in one sentence."
 npm run check   # this workshop's rules (the 2,000-character limit...) and a scan for secrets
-npm test        # the site, and every bookmarklet run on a real page
-npm run dev     # the catalog site at http://localhost:3000, where you can drag them
+npm test        # every bookmarklet run on a real page
 ```
 
 [`CLAUDE.md`](CLAUDE.md) is the full guide, written so Claude can follow it too.

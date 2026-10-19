@@ -57,7 +57,7 @@ Playwright page to check what it did.
 
 ```sh
 npm run check   # it builds, its size, READMEs, tests, template leftovers, secrets
-npm test        # the site, and every bookmarklet on a real page
+npm test        # every bookmarklet on a real page
 ```
 
 CI runs both, and the private-data guard, which fails on company hosts, internal IDs and work
@@ -67,7 +67,8 @@ Commit messages are conventional commits scoped to the bookmarklet: `feat(exampl
 
 ### Site
 
-`npm run build` writes the catalog site to `dist/`; `npm run dev` serves it at
-http://localhost:3000. Each page's drag button and size come from `scripts/page.js`'s extension
-points. The build also writes `items.json`, which the org-wide gallery at https://tinwright.github.io
-reads.
+The catalog site at https://tinwright.github.io/bookmarklet-tacks is built by `tinwright.github.io` from a
+checkout of this repo, hourly and on demand; nothing here builds or deploys it. Its build runs
+`scripts/rules.mjs` `beforeBuild` first, which minifies every bookmarklet, and each page's drag
+button and size come from `scripts/site.mjs`. To see it, run `npm run dev` in
+`tinwright.github.io`, cloned next to this repo; its `npm test` checks every page and link.
